@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Smart Medicine Reminder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>💊 MediCare</h2>
+
+        <nav>
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#reminders">⏰ Reminders</a>
+            <a href="#addMedicine">➕ Add Reminder</a>
+            <a href="#about">ℹ️ About</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Smart Medicine Reminder</p>
+            <small>Your schedule assistant</small>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content" id="dashboard">
+
+        <div class="topbar">
+            <div>
+                <h1>Welcome to MediCare 👋</h1>
+                <p>Manage your medicine reminder schedule.</p>
+            </div>
+            <div class="profile">👤 My Account</div>
+        </div>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card blue">
+                <span>💊</span>
+                <h2 id="totalCount">0</h2>
+                <p>Total Reminders</p>
+            </div>
+
+            <div class="stat-card green">
+                <span>✅</span>
+                <h2 id="completedCount">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat-card orange">
+                <span>⏰</span>
+                <h2 id="upcomingCount">0</h2>
+                <p>Upcoming</p>
+            </div>
+
+            <div class="stat-card purple">
+                <span>📅</span>
+                <h2 id="activeCount">0</h2>
+                <p>Active Schedules</p>
+            </div>
+
+        </section>
+
+        <!-- Reminder section -->
+        <section class="content-grid">
+
+            <div class="panel" id="reminders">
+                <h2>Today's Reminders</h2>
+                <p class="subtitle">Your saved medicine schedules</p>
+
+                <div id="reminderList">
+                    No reminders added yet.
+                </div>
+            </div>
+
+            <!-- Add reminder form -->
+            <div class="panel" id="addMedicine">
+                <h2>Add New Reminder</h2>
+                <p class="subtitle">Enter your existing schedule</p>
+
+                <form id="reminderForm">
+
+                    <label>Medicine Name</label>
+                    <input
+                        type="text"
+                        id="medicineName"
+                        placeholder="Enter medicine name"
+                        required
+                    >
+
+                    <label>Reminder Time</label>
+                    <input
+                        type="time"
+                        id="medicineTime"
+                        required
+                    >
+
+                    <label>Start Date</label>
+                    <input
+                        type="date"
+                        id="startDate"
+                        required
+                    >
+
+                    <label>End Date</label>
+                    <input
+                        type="date"
+                        id="endDate"
+                        required
+                    >
+
+                    <button type="submit">+ Add Reminder</button>
+
+                </form>
+            </div>
+
+        </section>
+
+        <footer id="about">
+            <p>© 2026 MediCare | Smart Medicine Reminder</p>
+            <small>Organize your schedule. Always follow your healthcare professional's instructions.</small>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
