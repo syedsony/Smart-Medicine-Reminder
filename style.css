@@ -7,6 +7,7 @@
 
 body {
     font-family: Arial, sans-serif;
+
     background: #f4f7fc;
     color: #26364a;
 }
@@ -303,4 +304,32 @@ footer {
     .stat-card {
         padding: 17px;
     }
+}
+
+#calendarGrid {
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+}
+
+.cal-day{
+    padding:10px;
+    text-align:center;
+    background:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+.cal-day.today{
+background:#2563eb;
+color:white;
+font-weight:bold;
+}
+.snooze-btn {
+  background: #f59e0b;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 8px;
 }

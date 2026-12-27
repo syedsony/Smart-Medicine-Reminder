@@ -52,6 +52,7 @@ function displayReminders() {
         const details = document.createElement("p");
         details.textContent =
             "Time: " + reminder.time +
+                  " | Dosage: " + (reminder.dosage || "-") +
             " | Start: " + reminder.start +
             " | End: " + reminder.end;
 
@@ -72,7 +73,17 @@ function displayReminders() {
             displayReminders();
         });
 
-        const deleteButton = document.createElement("button");
+const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+editButton.className = "edit-btn";
+editButton.addEventListener("click", function() {
+reminder.name = prompt("Medicine Name", reminder.name);
+reminder.dosage = prompt("Dosage", reminder.dosage);
+reminder.time = prompt("Time", reminder.time);
+saveReminders();
+displayReminders();
+});
+const deleteButton = document.createElement("button");
         deleteButton.className = "delete-btn";
         deleteButton.textContent = "Delete";
 
@@ -90,8 +101,25 @@ function displayReminders() {
             details,
             status,
             completeButton,
+            editButton,
             deleteButton
         );
+            const snoozeButton = document.createElement("button");
+    snoozeButton.textContent = "Snooze 5 min";
+    snoozeButton.className = "snooze-btn";
+    snoozeButton.addEventListener("click", function() {
+      const parts = reminder.time.split(":");
+      const date = new Date();
+      date.setHours(Number(parts[0]), Number(parts[1]) + 5, 0, 0);
+      reminder.time =
+        String(date.getHours()).padStart(2, "0") + ":" +
+        String(date.getMinutes()).padStart(2, "0");
+      reminder.completed = false;
+      saveReminders();
+      displayReminders();
+      alert("Snoozed. New time: " + reminder.time);
+    });
+    card.insertBefore(snoozeButton, deleteButton);
 
         list.appendChild(card);
     });
@@ -104,6 +132,8 @@ form.addEventListener("submit", function(event) {
 
     const name =
         document.getElementById("medicineName").value.trim();
+          const dosage =
+    document.getElementById("medicineDosage").value.trim();
 
     const time =
         document.getElementById("medicineTime").value;
@@ -123,6 +153,7 @@ form.addEventListener("submit", function(event) {
         id: Date.now(),
         name: name,
         time: time,
+            dosage: dosage,
         start: start,
         end: end,
         completed: false
@@ -139,3 +170,69 @@ form.addEventListener("submit", function(event) {
 });
 
 displayReminders();
+
+function showCalendar(){
+    const grid=document.getElementById("calendarGrid")
+    grid.innerHTML="";
+    const now=new Date();
+    const year=now.getFullYear();
+const month=now.getMonth();
+const days=new Date(year,month+1,0).getDate();
+for(let d=1;d<=days;d++){
+    const box=document.createElement("div");
+box.className="cal-day";
+box.textContent=d;
+if(d===now.getDate())box.classList.add("today");
+grid.appendChild(box);
+}
+}
+showCalendar();
+
+// Medicine time notification
+if ("Notification" in window && Notification.permission === "default") {
+  document.addEventListener("click", function askPermission() {
+    Notification.requestPermission();
+    document.removeEventListener("click", askPermission);
+  });
+}
+
+const notifiedReminders = new Set();
+
+function checkMedicineTime() {
+  const now = new Date();
+  const currentTime =
+    String(now.getHours()).padStart(2, "0") + ":" +
+    String(now.getMinutes()).padStart(2, "0");
+  const today = now.toISOString().slice(0, 10);
+
+  reminders.forEach(function (r) {
+    const medicineName = r.medicineName || r.name || r.medicine || "Medicine";
+    const medicineTime = r.reminderTime || r.time || "";
+    const isCompleted = r.completed || r.status === "Completed";
+    const key = today + "-" + medicineTime + "-" + medicineName;
+
+    if (medicineTime === currentTime && !isCompleted && !notifiedReminders.has(key)) {
+      notifiedReminders.add(key);
+      const message = "Time to take " + medicineName;
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Medicine Reminder", { body: message });
+      }
+      playBeep();
+      alert(message);
+    }
+  });
+}
+
+setInterval(checkMedicineTime, 20000);
+checkMedicineTime();
+
+function playBeep() {
+    const audio = new AudioContext();
+    audio.resume();
+  const beep = audio.createOscillator();
+  beep.frequency.value = 880;
+  beep.connect(audio.destination);
+  beep.start();
+  beep.stop(audio.currentTime + 1);
+}

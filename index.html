@@ -19,6 +19,7 @@
             <a href="#dashboard" class="active">🏠 Dashboard</a>
             <a href="#reminders">⏰ Reminders</a>
             <a href="#addMedicine">➕ Add Reminder</a>
+            <a href="#calendar">Calendar</a>
             <a href="#about">ℹ️ About</a>
         </nav>
 
@@ -94,6 +95,12 @@
                         placeholder="Enter medicine name"
                         required
                     >
+                    <label>Dosage</label>
+<input
+  type="text"
+  id="medicineDosage"
+  placeholder="Example: 1 tablet"
+>
 
                     <label>Reminder Time</label>
                     <input
@@ -122,7 +129,11 @@
             </div>
 
         </section>
-
+<section id="calendar">
+    <h2>Calendar</h2>
+    <div id="calendarGrid"></div>
+    <p id="selectedDate"></p>
+</section>
         <footer id="about">
             <p>© 2026 MediCare | Smart Medicine Reminder</p>
             <small>Organize your schedule. Always follow your healthcare professional's instructions.</small>
