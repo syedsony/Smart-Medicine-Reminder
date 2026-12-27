@@ -210,8 +210,9 @@ function checkMedicineTime() {
     const medicineTime = r.reminderTime || r.time || "";
     const isCompleted = r.completed || r.status === "Completed";
     const key = today + "-" + medicineTime + "-" + medicineName;
+    const isInRange = (!r.start || r.start <= today) && (!r.end || r.end >= today);
 
-    if (medicineTime === currentTime && !isCompleted && !notifiedReminders.has(key)) {
+    if (medicineTime === currentTime && !isCompleted && !notifiedReminders.has(key) && isInRange) {
       notifiedReminders.add(key);
       const message = "Time to take " + medicineName;
 
