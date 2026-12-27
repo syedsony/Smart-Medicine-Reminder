@@ -8,8 +8,22 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="welcomePage" class="welcome-page">
+  <div class="welcome-card">
+    <h1>💊 Welcome</h1>
+    <p>Smart Medicine Reminder</p>
+    <input id="userName" type="text" placeholder="Your Name">
+    <input id="userEmail" type="email" placeholder="Your Email">
+    <input id="userPhone" type="tel" placeholder="Your Phone Number">
+    <button id="continueBtn">Continue</button>
+  </div>
+</div>
+<div id="userBar" style="display:none; padding:10px; text-align:right;">
+  <span id="helloText"></span>
+  <button id="logoutBtn">Logout</button>
+</div>
 
-<div class="dashboard">
+<div class="dashboard" id="dashboardPage" style="display:none">
 
     <!-- Sidebar -->
     <aside class="sidebar">

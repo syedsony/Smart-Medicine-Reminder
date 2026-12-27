@@ -237,3 +237,37 @@ function playBeep() {
   beep.start();
   beep.stop(audio.currentTime + 1);
 }
+function showDashboard(user) {
+  document.getElementById("welcomePage").style.display = "none";
+  document.getElementById("dashboardPage").style.display = "";
+  document.getElementById("userBar").style.display = "block";
+  document.getElementById("helloText").textContent = "Hello " + user.name + " 👋 ";
+}
+function showWelcome() {
+  document.getElementById("welcomePage").style.display = "flex";
+  document.getElementById("dashboardPage").style.display = "none";
+  document.getElementById("userBar").style.display = "none";
+}
+document.getElementById("continueBtn").addEventListener("click", function () {
+  const user = {
+    name: document.getElementById("userName").value.trim(),
+    email: document.getElementById("userEmail").value.trim(),
+    phone: document.getElementById("userPhone").value.trim()
+  };
+  if (!user.name || !user.email || !user.phone) {
+    alert("Please fill Name, Email and Phone Number");
+    return;
+  }
+  localStorage.setItem("smrUser", JSON.stringify(user));
+  showDashboard(user);
+});
+document.getElementById("logoutBtn").addEventListener("click", function () {
+  localStorage.removeItem("smrUser");
+  showWelcome();
+});
+const savedUser = localStorage.getItem("smrUser");
+if (savedUser) {
+  showDashboard(JSON.parse(savedUser));
+} else {
+  showWelcome();
+}
